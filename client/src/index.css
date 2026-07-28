@@ -1,0 +1,286 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply font-sans text-slate-800 dark:text-slate-100;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: #f8fafc;
+  }
+
+  .dark body,
+  body:has(.dark) {
+    background: #0a0e1a;
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   PREMIUM ANIMATED BACKGROUND
+   ═══════════════════════════════════════════════ */
+
+.app-background {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Light mode: Soft gradient mesh background */
+.app-background::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 20%, rgba(139, 92, 246, 0.08), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 90% 10%, rgba(99, 102, 241, 0.06), transparent 50%),
+    radial-gradient(ellipse 70% 60% at 50% 90%, rgba(139, 92, 246, 0.05), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 80% 60%, rgba(236, 72, 153, 0.04), transparent 50%);
+  pointer-events: none;
+}
+
+/* Dark mode: Rich deep gradient mesh */
+.dark .app-background::before {
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 20%, rgba(139, 92, 246, 0.12), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 90% 10%, rgba(99, 102, 241, 0.08), transparent 50%),
+    radial-gradient(ellipse 70% 60% at 50% 90%, rgba(59, 130, 246, 0.06), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 80% 60%, rgba(236, 72, 153, 0.05), transparent 50%);
+}
+
+/* Floating animated orbs */
+.app-background::after {
+  content: '';
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.06) 0%, transparent 70%);
+  top: -200px;
+  right: -200px;
+  z-index: 0;
+  animation: floatOrb 20s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.dark .app-background::after {
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
+}
+
+@keyframes floatOrb {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(-80px, 100px) scale(1.1);
+  }
+  66% {
+    transform: translate(50px, -50px) scale(0.95);
+  }
+  100% {
+    transform: translate(-30px, 80px) scale(1.05);
+  }
+}
+
+/* Secondary floating orb */
+.bg-orb-secondary {
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.04) 0%, transparent 70%);
+  bottom: -150px;
+  left: -150px;
+  z-index: 0;
+  animation: floatOrb2 25s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.dark .bg-orb-secondary {
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, transparent 70%);
+}
+
+@keyframes floatOrb2 {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(60px, -80px) scale(1.15);
+  }
+  100% {
+    transform: translate(-40px, 40px) scale(0.9);
+  }
+}
+
+/* Subtle grid pattern overlay */
+.bg-grid-pattern {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(139, 92, 246, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 92, 246, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+.dark .bg-grid-pattern {
+  background-image:
+    linear-gradient(rgba(139, 92, 246, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 92, 246, 0.04) 1px, transparent 1px);
+}
+
+/* ═══════════════════════════════════════════════
+   GLASSMORPHISM UTILITIES
+   ═══════════════════════════════════════════════ */
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.dark .glass-card {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+/* ═══════════════════════════════════════════════
+   PREMIUM NAVBAR GLOW
+   ═══════════════════════════════════════════════ */
+
+.navbar-glow {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 20px 40px -15px rgba(139, 92, 246, 0.08);
+}
+
+.dark .navbar-glow {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2), 0 20px 40px -15px rgba(139, 92, 246, 0.12);
+}
+
+/* ═══════════════════════════════════════════════
+   SMOOTH HOVER ANIMATIONS
+   ═══════════════════════════════════════════════ */
+
+.hover-lift {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px -8px rgba(139, 92, 246, 0.15);
+}
+
+.dark .hover-lift:hover {
+  box-shadow: 0 12px 40px -8px rgba(139, 92, 246, 0.25);
+}
+
+/* Button shine effect */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(255, 255, 255, 0.15) 50%,
+    transparent 100%
+  );
+  transform: rotate(30deg) translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.btn-shine:hover::after {
+  transform: rotate(30deg) translateX(100%);
+}
+
+/* ═══════════════════════════════════════════════
+   CUSTOM TOAST ANIMATION
+   ═══════════════════════════════════════════════ */
+
+.animate-enter {
+  animation: toastSlideIn 0.35s cubic-bezier(0.21, 1.02, 0.73, 1) forwards;
+}
+
+.animate-leave {
+  animation: toastSlideOut 0.4s cubic-bezier(0.06, 0.71, 0.55, 1) forwards;
+}
+
+@keyframes toastSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(100%) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes toastSlideOut {
+  0% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(100%) scale(0.9);
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   UTILITIES
+   ═══════════════════════════════════════════════ */
+
+@layer utilities {
+  .line-clamp-1 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+  }
+  .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  .backdrop-blur-md {
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 dark:bg-slate-700 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-400 dark:bg-slate-600;
+}
